@@ -480,7 +480,7 @@ Admin console tab            Service worker                        Offscreen doc
   opens a tab (`extension/src/model/`) that starts it and shows progress: a popup closes as soon as
   it loses focus, taking the download with it. The popup shows the model's status, and
   `chrome://on-device-internals` shows Chrome's own.
-- **Okta's MCP server** is the same `okta-mcp-server` 1.1.7, unmodified. It runs on Pyodide in an
+- **Okta's MCP server** is the same `okta-mcp-server` 1.1.9, unmodified. It runs on Pyodide in an
   offscreen document (`extension/src/offscreen/`). The differences from the hosted server are:
   - There's no stdio in a browser, so the bridge feeds MCP JSON-RPC to the server over in-memory
     streams.
@@ -857,7 +857,7 @@ npm run evals -- user-count saml-apps           # some of them
   generically (humanized keys) rather than with Okta's exact labels.
 - **The assistant is untested against a live tenant and a real model**; its tests use fakes for both,
   and the Okta scope names your org accepts may need adjusting.
-- **`okta-mcp-server` is pinned to 1.1.7.** The gateway depends on two of its internals: it reads
+- **`okta-mcp-server` is pinned to 1.1.9.** The gateway depends on two of its internals: it reads
   the token from the keyring on every call, and it picks tools from `OKTA_SCOPES` at startup. Run
   `verify:okta-mcp` before upgrading it. Its SDK (okta 3.4.x) sends `Authorization: Bearer<token>`
   with no space; that's how it behaves for every user of the package, not something the gateway

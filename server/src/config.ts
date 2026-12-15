@@ -102,7 +102,7 @@ export const config = {
   /** How to start Okta's MCP server (stdio). Pinned, since we rely on its keyring/scope behaviour. */
   oktaMcp: {
     command: process.env.OKTA_MCP_COMMAND ?? 'uvx',
-    args: (process.env.OKTA_MCP_ARGS ?? 'okta-mcp-server@1.1.7').split(' ').filter(Boolean),
+    args: (process.env.OKTA_MCP_ARGS ?? 'okta-mcp-server@1.1.9').split(' ').filter(Boolean),
     keyringModuleDir: fileURLToPath(new URL('../python', import.meta.url)),
     allowedScopes: OKTA_SCOPES.filter((s) => s !== 'openid'),
     idleMs: Number(process.env.OKTA_MCP_IDLE_MINUTES ?? 10) * 60_000,

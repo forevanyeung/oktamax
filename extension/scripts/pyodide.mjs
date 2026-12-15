@@ -24,7 +24,7 @@ import { fileURLToPath } from 'node:url';
 import { loadPyodide } from 'pyodide';
 
 /** Pinned, like the server's: the bridge relies on its tool modules and keyring use. */
-export const OKTA_MCP_SERVER = 'okta-mcp-server==1.1.7';
+export const OKTA_MCP_SERVER = 'okta-mcp-server==1.1.9';
 const MOCKED = ['pycryptodomex', 'jwcrypto'];
 
 const here = dirname(fileURLToPath(import.meta.url));
