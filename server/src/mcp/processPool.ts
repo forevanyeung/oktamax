@@ -29,7 +29,7 @@ import { principalKey, type Principal } from '../auth';
 import type { OktaOrg } from '../config';
 
 export interface ProcessPoolOptions {
-  /** Command that starts okta-mcp-server over stdio, e.g. `uvx okta-mcp-server@1.1.7`. */
+  /** Command that starts okta-mcp-server over stdio, e.g. `uvx okta-mcp-server@1.1.9`. */
   command: string;
   args: string[];
   /** Scopes the Okta server may be started with; anything else in a token is ignored. */

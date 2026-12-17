@@ -8,7 +8,7 @@ COPY --from=ghcr.io/astral-sh/uv:0.13 /uv /uvx /usr/local/bin/
 ENV UV_TOOL_DIR=/opt/uv/tools \
     UV_TOOL_BIN_DIR=/usr/local/bin \
     UV_PYTHON_INSTALL_DIR=/opt/uv/python
-RUN uv tool install --python 3.13 okta-mcp-server==1.1.7
+RUN uv tool install --python 3.13 okta-mcp-server==1.1.9
 
 WORKDIR /app
 COPY package.json package-lock.json ./

@@ -7,11 +7,12 @@
  */
 import { strict as assert } from 'node:assert';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:https';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { getCACertificates } from 'node:tls';
 
 import { createMCPClient } from '@ai-sdk/mcp';
 import { serve } from '@hono/node-server';
@@ -45,6 +46,17 @@ execFileSync(
     join(dir, 'cert.pem'),
   ],
   { stdio: 'ignore' },
+);
+
+// okta-mcp-server has to trust the fake org, but SSL_CERT_FILE replaces the whole
+// trust store, for uvx fetching from PyPI too. So it gets the usual CAs plus this one.
+const caBundle = join(dir, 'ca-bundle.pem');
+writeFileSync(
+  caBundle,
+  [
+    ...new Set([...getCACertificates('default'), ...getCACertificates('system')]),
+    readFileSync(join(dir, 'cert.pem'), 'utf8'),
+  ].join('\n'),
 );
 
 const seen: Array<{ path: string; auth: string | undefined; method: string }> = [];
@@ -99,7 +111,7 @@ const principal = (user: string) => ({
 const pool = new OktaMcpProcessPool({
   ...config.oktaMcp,
   env: {
-    SSL_CERT_FILE: join(dir, 'cert.pem'),
+    SSL_CERT_FILE: caBundle,
     ...(process.env.UV_CACHE_DIR ? { UV_CACHE_DIR: process.env.UV_CACHE_DIR } : {}),
     ...(process.env.UV_PYTHON_INSTALL_DIR
       ? { UV_PYTHON_INSTALL_DIR: process.env.UV_PYTHON_INSTALL_DIR }
